@@ -21,8 +21,7 @@ func ConnectToMongo() {
 	clientOpts := options.
 		Client().
 		ApplyURI(mongoURI).
-		SetMonitor(otelmongo.NewMonitor(),
-	)
+		SetMonitor(otelmongo.NewMonitor())
 
 	MongoClient, err = mongo.Connect(clientOpts)
 	if err != nil {

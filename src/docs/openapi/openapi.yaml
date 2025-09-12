@@ -14,6 +14,8 @@ tags:
     description: user web services
   - name: applications
     description: application web services
+  - name: wallets
+    description: wallets web services
 
 paths:
   /users/login:
@@ -153,6 +155,35 @@ paths:
       tags:
         - applications
 
+  /wallets:
+    post:
+      summary: get or create user application tenant's wallet
+      description: get or create user application tenant's wallet
+      security:
+        - ApiToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/dto.GetOrCreateTenantWalletEntity"
+
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+      tags:
+        - wallets
+
 components:
   securitySchemes:
     ApiToken:
@@ -269,3 +300,30 @@ components:
       properties:
         name:
           type: string
+
+    dto.GetOrCreateTenantWalletEntity:
+      type: object
+      properties:
+        application_id:
+          type: string
+        tenant:
+          type: string
+
+    dto.WalletResponse:
+      type: object
+      properties:
+        amount:
+          type: integer
+
+    dto.GetOrCreateTenantWalletResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+        error:
+          type: string
+        result:
+          type: object
+          $ref: "#/components/schemas/dto.WalletResponse"
+        success:
+          type: boolean
