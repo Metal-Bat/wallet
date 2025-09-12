@@ -1,0 +1,28 @@
+{
+  "cSpell.words": [
+    "apikey",
+    "BASICAUTH",
+    "cosmtrek",
+    "cpuv",
+    "godoc",
+    "gorm",
+    "INITDB",
+    "mongoexpresspass",
+    "mongoexpressuser",
+    "natefinch",
+    "NOPASSWD",
+    "otelgin",
+    "otelmongo",
+    "otelsql",
+    "otlptrace",
+    "otlptracegrpc",
+    "pgadmin",
+    "primarykey",
+    "redisotel",
+    "semconv",
+    "sslmode",
+    "swaggerfiles",
+    "swaggo",
+    "Syncer"
+  ]
+}
