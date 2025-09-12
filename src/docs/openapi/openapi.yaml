@@ -1,0 +1,271 @@
+openapi: 3.1.1
+info:
+  title: Swagger Wallet Api
+  description: API for wallet application
+  version: "1.0"
+  contact:
+    email: erfan.ehsany@outlook.com
+
+servers:
+  - url: http://127.0.0.1:8080/api/v1
+
+tags:
+  - name: users
+    description: user web services
+  - name: applications
+    description: application web services
+
+paths:
+  /users/login:
+    post:
+      summary: login and get jwt token
+      description: check email and password and returns jwt token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/dto.LoginRequestEntity"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.LoginResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+        "422":
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+      tags:
+        - users
+
+  /users/sing-up:
+    post:
+      summary: Register a new user
+      description: Create a new user account with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/dto.SignUpRequestEntity"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+        "422":
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+      tags:
+        - users
+
+  /users/validate:
+    get:
+      summary: validate jwt token
+      description: validate jwt token
+      security:
+        - ApiToken: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.UserInfoResponseEntity"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+      tags:
+        - users
+
+  /applications:
+    get:
+      summary: list of user application
+      description: user created applications
+      security:
+        - ApiToken: []
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ApplicationsResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+      tags:
+        - applications
+
+    post:
+      summary: create user application
+      description: create applications
+      security:
+        - ApiToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/dto.CreateApplicationRequestEntity"
+
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/dto.ResponseSchema"
+      tags:
+        - applications
+
+components:
+  securitySchemes:
+    ApiToken:
+      type: apiKey
+      in: header
+      name: Token
+
+  schemas:
+    dto.JWTEntity:
+      type: object
+      properties:
+        token:
+          type: string
+
+    dto.LoginRequestEntity:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    dto.LoginResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+        error:
+          type: string
+        result:
+          $ref: "#/components/schemas/dto.JWTEntity"
+        success:
+          type: boolean
+
+    dto.ResponseSchema:
+      type: object
+      properties:
+        code:
+          type: integer
+        error:
+          type: string
+        result:
+          type: string
+        success:
+          type: boolean
+
+    dto.SignUpRequestEntity:
+      type: object
+      required:
+        - email
+      properties:
+        birthdate:
+          type: string
+        email:
+          type: string
+        mobile:
+          type: string
+        national_code:
+          type: string
+        password:
+          type: string
+
+    dto.UserInfo:
+      type: object
+      properties:
+        birthdate:
+          type: string
+        email:
+          type: string
+        id:
+          type: integer
+        mobile:
+          type: string
+        national_code:
+          type: string
+
+    dto.ApplicationsEntity:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+
+    dto.UserInfoResponseEntity:
+      type: object
+      properties:
+        code:
+          type: integer
+        error:
+          type: string
+        result:
+          $ref: "#/components/schemas/dto.UserInfo"
+        success:
+          type: boolean
+
+    dto.ApplicationsResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+        error:
+          type: string
+        result:
+          type: array
+          $ref: "#/components/schemas/dto.ApplicationsEntity"
+        success:
+          type: boolean
+
+    dto.CreateApplicationRequestEntity:
+      type: object
+      properties:
+        name:
+          type: string
