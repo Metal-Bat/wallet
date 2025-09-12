@@ -25,25 +25,6 @@ services:
     ports:
       - "8080:8080"
 
-  # worker:
-  #   build:
-  #     context: .
-  #     dockerfile: ./compose/local/worker/Dockerfile
-  #   image: wallet_local_worker
-  #   container_name: wallet_local_worker
-  #   depends_on:
-  #     - postgres
-  #     - redis
-  #     - minio
-  #     - mongo
-  #   volumes:
-  #     - .:/app:z
-  #   env_file:
-  #     - ./.envs/.local/.backend
-  #   ports:
-  #     - "8000:8000"
-  #   command: /start
-
   postgres:
     build:
       context: .

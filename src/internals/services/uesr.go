@@ -56,7 +56,7 @@ func CreateJWT(ctx context.Context, user models.User) (dto.JWTEntity, error) {
 	signedToken, err := token.SignedString([]byte(JWTSecret))
 	if err != nil {
 		log := initializers.InitLogger()
-		defer log.Sync()
+		defer func() { _ = log.Sync() }()
 		log.Fatal("JWT_SIGNING_ERROR", zap.Error(err))
 		return dto.JWTEntity{}, err
 	}
@@ -75,7 +75,7 @@ func CreateUser(ctx context.Context, entity dto.SignUpRequestEntity) error {
 	password, err := HashUserPassword(ctx, entity.Password)
 	if err != nil {
 		log := initializers.InitLogger()
-		defer log.Sync()
+		defer func() { _ = log.Sync() }()
 		log.Fatal("HASHING_PASSWORD_FACED_ERROR", zap.Error(err))
 		return err
 	}
@@ -98,7 +98,7 @@ func CreateUser(ctx context.Context, entity dto.SignUpRequestEntity) error {
 
 	if err != nil {
 		log := initializers.InitLogger()
-		defer log.Sync()
+		defer func() { _ = log.Sync() }()
 		log.Fatal("USER_CREATION_FATAL_ERROR", zap.Error(err))
 		return err
 	}
@@ -121,7 +121,7 @@ func LoginUser(ctx context.Context, entity dto.LoginRequestEntity) (dto.JWTEntit
 		}
 
 		log := initializers.InitLogger()
-		defer log.Sync()
+		defer func() { _ = log.Sync() }()
 		log.Fatal("QUERY_ERROR", zap.Error(err))
 		return dto.JWTEntity{}, err
 	}
@@ -134,7 +134,7 @@ func LoginUser(ctx context.Context, entity dto.LoginRequestEntity) (dto.JWTEntit
 	result, err := CreateJWT(ctx, user)
 	if err != nil {
 		log := initializers.InitLogger()
-		defer log.Sync()
+		defer func() { _ = log.Sync() }()
 		log.Fatal("USER_NOT_FOUND", zap.Error(err))
 		return dto.JWTEntity{}, err
 	}

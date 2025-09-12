@@ -3,8 +3,7 @@
 SERVER=0.0.0.0
 PORT=8080
 LOGGER_PATH="./logs/backend.log"
-SWAGGER_PATH=http://127.0.0.1:8080/swagger/doc.json
-SECRET=qweqweqweqwe
+SECRET=SECRET
 APPLICATION=wallet
 APP_ENV=local
 
@@ -26,10 +25,7 @@ OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=otel-collector:4317
 
 # Mongo
 # ------------------------------------------------------------------------------
-MONGO_URL=mongo:27017
-MONGO_INITDB_ROOT_USERNAME=mongo
-MONGO_INITDB_ROOT_PASSWORD=mongo
-
+MONGO_URL=mongodb://mongo:mongo@mongo:27017/mongo
 
 # Minio
 # ------------------------------------------------------------------------------

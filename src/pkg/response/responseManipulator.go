@@ -16,6 +16,12 @@ func InputSerializerError(c *gin.Context) {
 
 }
 
+func AuthError(c *gin.Context) {
+	c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+		"error": "invalid or expired token",
+	})
+}
+
 func ReturnError(c *gin.Context, response string) {
 	c.JSON(http.StatusBadRequest, gin.H{
 		"result":  nil,

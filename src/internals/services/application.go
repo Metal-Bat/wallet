@@ -5,6 +5,7 @@ import (
 	"wallet/src/initializers"
 	"wallet/src/internals/dto"
 	"wallet/src/internals/models"
+
 	"go.opentelemetry.io/otel"
 
 	"gorm.io/gorm"

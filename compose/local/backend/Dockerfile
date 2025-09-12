@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     curl \
     sudo \
     vim \
+    git \
     && curl -sSfL https://raw.githubusercontent.com/cosmtrek/air/master/install.sh | sh -s -- -b /usr/local/bin
 
 RUN groupadd --gid 1000 dev-user \

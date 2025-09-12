@@ -8,5 +8,5 @@ type BaseResponseSchema struct {
 
 type ResponseSchema struct {
 	BaseResponseSchema
-	Result string  `json:"result"`
+	Result string `json:"result"`
 }

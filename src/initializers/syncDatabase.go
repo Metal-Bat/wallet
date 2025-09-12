@@ -1,12 +1,29 @@
 package initializers
 
-import "wallet/src/internals/models"
+import (
+	"log"
+	"wallet/src/internals/models"
+)
 
 func SyncDatabase() {
-	DB.Migrator().AutoMigrate(&models.Group{})
-	DB.Migrator().AutoMigrate(&models.User{})
+	if err := DB.Migrator().AutoMigrate(&models.Group{}); err != nil {
+		log.Fatalf("migration failed for %T: %v", &models.Group{}, err)
+	}
 
-	DB.Migrator().AutoMigrate(&models.Application{})
-	DB.Migrator().AutoMigrate(&models.Tenant{})
-	DB.Migrator().AutoMigrate(&models.Wallet{})
+	if err := DB.Migrator().AutoMigrate(&models.User{}); err != nil {
+		log.Fatalf("migration failed for %T: %v", &models.User{}, err)
+	}
+
+	if err := DB.Migrator().AutoMigrate(&models.Application{}); err != nil {
+		log.Fatalf("migration failed for %T: %v", &models.Application{}, err)
+	}
+
+	if err := DB.Migrator().AutoMigrate(&models.Tenant{}); err != nil {
+		log.Fatalf("migration failed for %T: %v", &models.Tenant{}, err)
+	}
+
+	if err := DB.Migrator().AutoMigrate(&models.Wallet{}); err != nil {
+		log.Fatalf("migration failed for %T: %v", &models.Wallet{}, err)
+	}
+
 }

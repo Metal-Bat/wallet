@@ -23,7 +23,7 @@ RUN groupadd --gid 1000 dev-user \
 
 USER dev-user
 
-COPY src/ ./
+COPY ./src ./src
 
 COPY ./compose/local/worker/.air.toml /.air.toml
 

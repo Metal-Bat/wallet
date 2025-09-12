@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"wallet/src/initializers"
 	"wallet/src/pkg/middleware"
@@ -26,7 +27,7 @@ func main() {
 	defer shutdown()
 
 	logger := initializers.InitLogger()
-	defer logger.Sync()
+	defer func() { _ = logger.Sync() }()
 
 	router := gin.New()
 	router.Use(otelgin.Middleware(os.Getenv("APPLICATION")))
@@ -44,6 +45,7 @@ func main() {
 		os.Getenv("SERVER"),
 		os.Getenv("PORT"),
 	)
-	router.Run(server)
-
+	if err := router.Run(server); err != nil {
+		log.Fatalf("failed to start server: %v", err)
+	}
 }
