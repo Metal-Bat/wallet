@@ -25,6 +25,15 @@ repos:
     hooks:
       - id: golangci-lint
 
+  - repo: https://github.com/dnephin/pre-commi1t-golang
+    rev: master
+    hooks:
+      - id: go-fmt
+      - id: go-vet
+      - id: go-mod-tidy
+      - id: go-build
+      - id: go-test
+
 ci:
   autoupdate_schedule: weekly
   skip: []
