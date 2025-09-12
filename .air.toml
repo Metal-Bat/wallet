@@ -1,0 +1,25 @@
+root = "./src"
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -o tmp/main ./src/cmd"
+bin = "tmp/main"
+delay = 500
+clear = true
+
+[log]
+time = true
+
+[ignore]
+files = ["tmp/*", "vendor/*", "*.swp", "*.tmp", "*.log"]
+
+[runner]
+cmd = "tmp/backend"
+kill_on_exit = true
+restart = true
+
+[color]
+main = "yellow"
+watcher = "cyan"
+build = "green"
+runner = "magenta"
