@@ -1,0 +1,38 @@
+# General
+# ------------------------------------------------------------------------------
+SERVER=0.0.0.0
+PORT=8080
+LOGGER_PATH="./logs/backend.log"
+SWAGGER_PATH=http://127.0.0.1:8080/swagger/doc.json
+SECRET=qweqweqweqwe
+APPLICATION=wallet
+APP_ENV=local
+
+# Redis
+# ------------------------------------------------------------------------------
+REDIS_URL=redis://redis:6379/0
+
+# Postgres
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+POSTGRES_DB=postgres
+POSTGRES_PORT=5432
+
+# OTEL Url
+# ------------------------------------------------------------------------------
+OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=otel-collector:4317
+
+# Mongo
+# ------------------------------------------------------------------------------
+MONGO_URL=mongo:27017
+MONGO_INITDB_ROOT_USERNAME=mongo
+MONGO_INITDB_ROOT_PASSWORD=mongo
+
+
+# Minio
+# ------------------------------------------------------------------------------
+MINIO_URL=minio:9000
+MINIO_ACCESS_KEY=MINIO_ACCESS_KEY
+MINIO_SECRET_KEY=MINIO_SECRET_KEY

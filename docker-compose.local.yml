@@ -1,0 +1,149 @@
+volumes:
+  wallet_local_postgres_data: {}
+  wallet_local_pgadmin_data: {}
+  wallet_local_redis_data: {}
+  wallet_local_minio_data: {}
+  wallet_local_mongo_data: {}
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: ./compose/local/backend/Dockerfile
+    image: wallet_local_backend
+    container_name: wallet_local_backend
+    depends_on:
+      - postgres
+      - redis
+      - minio
+      - mongo
+      - otel-collector
+    volumes:
+      - .:/app:z
+    env_file:
+      - ./.envs/.local/.backend
+    ports:
+      - "8080:8080"
+
+  # worker:
+  #   build:
+  #     context: .
+  #     dockerfile: ./compose/local/worker/Dockerfile
+  #   image: wallet_local_worker
+  #   container_name: wallet_local_worker
+  #   depends_on:
+  #     - postgres
+  #     - redis
+  #     - minio
+  #     - mongo
+  #   volumes:
+  #     - .:/app:z
+  #   env_file:
+  #     - ./.envs/.local/.backend
+  #   ports:
+  #     - "8000:8000"
+  #   command: /start
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./compose/local/postgres/Dockerfile
+    image: wallet_local_postgres
+    container_name: wallet_local_postgres
+    volumes:
+      - wallet_local_postgres_data:/var/lib/postgresql/data
+    env_file:
+      - ./.envs/.local/.postgres
+
+  pgadmin:
+    build:
+      context: .
+      dockerfile: ./compose/local/pgadmin/Dockerfile
+    image: wallet_local_pgadmin
+    container_name: wallet_local_pgadmin
+    ports:
+      - 5050:80
+    volumes:
+      - wallet_local_pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    env_file:
+      - ./.envs/.local/.pgadmin
+
+  redis:
+    build:
+      context: .
+      dockerfile: ./compose/local/redis/Dockerfile
+    image: wallet_local_redis
+    container_name: wallet_local_redis
+    volumes:
+      - wallet_local_redis_data:/data
+
+  minio:
+    build:
+      context: .
+      dockerfile: ./compose/local/minio/Dockerfile
+    image: wallet_local_minio
+    container_name: wallet_minio_data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - wallet_local_minio_data:/var/lib/minio/data
+    env_file:
+      - ./.envs/.local/.minio
+    command: server --console-address ":9001" /export
+
+  nginx:
+    build:
+      context: .
+      dockerfile: ./compose/local/nginx/Dockerfile
+    image: wallet_local_nginx
+    container_name: wallet_local_nginx
+    depends_on:
+      - minio
+    ports:
+      - "9002:9002"
+
+  mongo:
+    build:
+      context: .
+      dockerfile: ./compose/local/mongo/Dockerfile
+    image: wallet_local_mongo
+    container_name: wallet_mongo_data
+    volumes:
+      - wallet_local_mongo_data:/data/db
+    env_file:
+      - ./.envs/.local/.mongo
+
+  mongo-express:
+    build:
+      context: .
+      dockerfile: ./compose/local/mongo_express/Dockerfile
+    image: wallet_local_mongo_express
+    container_name: wallet_local_mongo_express
+    depends_on:
+      - mongo
+    ports:
+      - 8081:8081
+    env_file:
+      - ./.envs/.local/.mongo_express
+
+  jaeger:
+    build:
+      context: .
+      dockerfile: ./compose/local/jaeger/Dockerfile
+    image: wallet_local_jaeger
+    container_name: wallet_local_jaeger
+    ports:
+      - "16686:16686"
+
+  otel-collector:
+    build:
+      context: .
+      dockerfile: ./compose/local/collector/Dockerfile
+    image: wallet_local_collector
+    container_name: wallet_local_collector
+    depends_on:
+      - jaeger
+    command: ["--config", "/etc/otel-collector-config.yaml"]
