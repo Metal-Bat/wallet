@@ -25,7 +25,8 @@ OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=otel-collector:4317
 
 # Mongo
 # ------------------------------------------------------------------------------
-MONGO_URL=mongodb://mongo:mongo@mongo:27017/mongo
+MONGO_URL=mongodb://mongo:mongo@mongo:27017/mongo?authSource=admin
+MONGO_DB=wallet
 
 # Minio
 # ------------------------------------------------------------------------------
