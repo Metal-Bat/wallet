@@ -1,8 +1,9 @@
 package dto
 
 type GetOrCreateTenantWalletEntity struct {
-	ApplicationID string `json:"application_id"`
-	Tenant        string `json:"tenant"`
+	Application string `json:"application"`
+	Name        string `json:"name"`
+	Role        string `json:"role"`
 }
 
 type GetOrCreateTenantWalletResponse struct {
@@ -11,7 +12,7 @@ type GetOrCreateTenantWalletResponse struct {
 
 type WalletDocument struct {
 	UserID        uint   `bson:"user_id"`
-	ApplicationID string `bson:"application_id"`
+	ApplicationID string `bson:"application"`
 	Tenant        string `bson:"tenant"`
 	Amount        int    `bson:"amount"`
 }

@@ -20,3 +20,9 @@ type ApplicationsResponse struct {
 	BaseResponseSchema
 	Result []ApplicationsEntity `json:"result"`
 }
+
+type CreateTenant struct {
+	ApplicationID uint   `bson:"application_id"`
+	Name          string `bson:"name"`
+	Role          string `json:"role"`
+}

@@ -29,17 +29,17 @@ func GetApplications(ctx context.Context, user models.User) ([]dto.ApplicationsE
 	_, span := tracer.Start(ctx, "GetApplications")
 	defer span.End()
 
-	fetches, err := gorm.G[models.Application](initializers.DB).
-		Select("id, name").
-		Where("user_id = ?", user.ID).
-		Find(ctx)
+	var applicationsList []dto.ApplicationsEntity
 
-	applications := make([]dto.ApplicationsEntity, len(fetches))
-	for i, fetch := range fetches {
-		applications[i] = dto.ApplicationsEntity{
-			ID:   fetch.ID,
-			Name: fetch.Name,
-		}
+	err := initializers.DB.Model(&models.Application{}).
+		Select("id", "name").
+		Where("user_id = ?", user.ID).
+		Scan(&applicationsList).
+		Error
+
+	if err != nil {
+		return applicationsList, err
 	}
-	return applications, err
+
+	return applicationsList, nil
 }

@@ -304,9 +304,11 @@ components:
     dto.GetOrCreateTenantWalletEntity:
       type: object
       properties:
-        application_id:
+        application:
           type: string
-        tenant:
+        name:
+          type: string
+        role:
           type: string
 
     dto.WalletResponse:
